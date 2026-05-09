@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel PNG Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>Pixel PNG Generator</h1>
+        <span id="statusPill" class="status-pill">Ready</span>
+      </div>
+      <div class="actions" aria-label="JSON actions">
+        <button id="sampleBtn" type="button">Sample</button>
+        <button id="formatBtn" type="button">Format</button>
+        <button id="validateBtn" type="button" class="primary">Validate</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel editor-panel" aria-labelledby="jsonTitle">
+        <div class="panel-header">
+          <div>
+            <h2 id="jsonTitle">Pixel JSON</h2>
+            <p>Palette-indexed source</p>
+          </div>
+        </div>
+        <textarea
+          id="jsonInput"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          aria-label="Pixel JSON input"
+        ></textarea>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="previewTitle">
+        <div class="panel-header split">
+          <div>
+            <h2 id="previewTitle">Preview</h2>
+            <p id="dimensionLabel">No image loaded</p>
+          </div>
+          <button id="downloadBtn" type="button" class="download" disabled>Download PNG</button>
+        </div>
+
+        <div class="control-strip">
+          <label>
+            Export
+            <select id="scaleSelect" aria-label="Export scale">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="4" selected>4x</option>
+              <option value="8">8x</option>
+              <option value="16">16x</option>
+            </select>
+          </label>
+          <label>
+            Zoom
+            <select id="zoomSelect" aria-label="Preview zoom">
+              <option value="fit" selected>Fit</option>
+              <option value="4">4x</option>
+              <option value="8">8x</option>
+              <option value="12">12x</option>
+              <option value="16">16x</option>
+              <option value="24">24x</option>
+              <option value="32">32x</option>
+            </select>
+          </label>
+          <label class="check">
+            <input id="gridToggle" type="checkbox" checked />
+            Grid
+          </label>
+          <label class="check">
+            <input id="checkerToggle" type="checkbox" checked />
+            Checker
+          </label>
+        </div>
+
+        <div class="preview-shell">
+          <canvas id="previewCanvas" aria-label="Pixel art preview"></canvas>
+          <div id="emptyState" class="empty-state">No valid pixel JSON</div>
+        </div>
+
+        <div class="stats" aria-label="Image stats">
+          <div>
+            <span>Canvas</span>
+            <strong id="canvasStat">-</strong>
+          </div>
+          <div>
+            <span>Palette</span>
+            <strong id="paletteStat">-</strong>
+          </div>
+          <div>
+            <span>Download</span>
+            <strong id="downloadStat">-</strong>
+          </div>
+        </div>
+
+        <div id="paletteList" class="palette-list" aria-label="Palette colors"></div>
+        <div id="messages" class="messages" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
